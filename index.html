@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Управленческий отчёт NovaSkill: динамика потока, скорость обработки, воронка и калькулятор штата.">
+  <title>NovaSkill | Собственный отдел продаж</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="app.js?v=2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#overview" aria-label="NovaSkill — обзор"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Nova<span>Skill</span></a>
+      <nav aria-label="Разделы отчёта">
+        <a href="#flow">Поток</a><a href="#service">Обработка</a><a href="#funnel">Воронка</a><a href="#staff">Штат</a>
+      </nav>
+      <span class="report-date">Июнь — август 2026</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview" class="section overview" aria-labelledby="main-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">NOVASKILL · ОТДЕЛ ПРОДАЖ</div>
+          <h1 id="main-title">Начать с пробного запуска отдела продаж</h1>
+          <p>С 18:30 до 22:30 поступает <b>64% контактов</b>. За весь период только <b>6% клиентов</b> получили ответ за 15 минут. Предлагаем поручить своей команде часть вечерних обращений и проверить, сможет ли она отвечать быстрее подрядчика.</p>
+          <a class="primary" id="recommendation-link" href="#recommendation">Показать рекомендацию</a>
+        </div>
+        <aside class="decision">
+          <div class="decision-status">Если передать своей команде весь поток</div>
+          <h2>Сколько людей потребуется</h2>
+          <div class="decision-metrics">
+            <div><strong>7</strong><span>менеджеров ежедневно</span></div>
+            <div><strong>10</strong><span>в штате при 5/2</span></div>
+            <div><strong>12–13</strong><span>при 5/2 с резервом</span></div>
+          </div>
+          <p>Для пробного запуска состав смены зависит от доли переданных обращений и времени на их обработку.</p>
+        </aside>
+      </div>
+      <div class="kpi-top">
+        <div><h2 class="mini-heading">Ключевые показатели</h2><p class="muted small">Выбор месяца меняет число контактов и заявок. Два других показателя даны за весь период.</p></div>
+        <div class="segmented" role="group" aria-label="Выбрать месяц">
+          <button type="button" class="month-btn" data-month="0" aria-pressed="false">Июнь</button>
+          <button type="button" class="month-btn" data-month="1" aria-pressed="false">Июль</button>
+          <button type="button" class="month-btn" data-month="2" aria-pressed="true">Август</button>
+        </div>
+      </div>
+      <div class="kpi-grid" aria-live="polite">
+        <article class="card kpi"><span class="kpi-label">Тёплые контакты / день</span><strong id="warm-value" class="kpi-number">176</strong><span id="warm-delta" class="delta">+91,3% к июню</span></article>
+        <article class="card kpi"><span class="kpi-label">Горячие заявки / день</span><strong id="hot-value" class="kpi-number">18</strong><span id="hot-delta" class="delta">+100% к июню</span></article>
+        <article class="card kpi"><span class="kpi-label">Поток вечером</span><strong class="kpi-number">64<span>%</span></strong><span class="small muted">18:30–22:30 · весь период</span></article>
+        <article class="card kpi caution"><span class="kpi-label">До первого контакта</span><strong class="kpi-number compact">8 ч 40 мин</strong><span class="small warning-text">Медиана за весь период</span></article>
+      </div>
+    </section>
+
+    <section id="flow" class="section" aria-labelledby="flow-title">
+      <div class="section-heading"><div><h2 id="flow-title">Динамика спроса</h2><p>За три месяца тёплый поток вырос почти вдвое, горячие заявки удвоились.</p></div><span class="period-label">Среднее за день</span></div>
+      <div class="flow-grid">
+        <article class="card chart-card">
+          <div class="chart-panels">
+            <div class="chart-panel">
+              <h3><span class="legend-swatch blue"></span> Тёплые контакты</h3>
+              <div id="warm-chart" class="bar-chart" aria-label="Тёплые контакты по месяцам">
+                <div class="chart-row" data-index="0"><span>Июн</span><div class="bar-track"><div class="bar warm-bar" style="--pct:52.27%"></div></div><b>92</b></div>
+                <div class="chart-row" data-index="1"><span>Июл</span><div class="bar-track"><div class="bar warm-bar" style="--pct:72.16%"></div></div><b>127</b></div>
+                <div class="chart-row selected" data-index="2"><span>Авг</span><div class="bar-track"><div class="bar warm-bar" style="--pct:100%"></div></div><b>176</b></div>
+              </div>
+            </div>
+            <div class="chart-panel">
+              <h3><span class="legend-swatch teal"></span> Горячие заявки</h3>
+              <div id="hot-chart" class="bar-chart" aria-label="Горячие заявки по месяцам">
+                <div class="chart-row" data-index="0"><span>Июн</span><div class="bar-track"><div class="bar hot-bar" style="--pct:50%"></div></div><b>9</b></div>
+                <div class="chart-row" data-index="1"><span>Июл</span><div class="bar-track"><div class="bar hot-bar" style="--pct:77.78%"></div></div><b>14</b></div>
+                <div class="chart-row selected" data-index="2"><span>Авг</span><div class="bar-track"><div class="bar hot-bar" style="--pct:100%"></div></div><b>18</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-foot"><span id="flow-ratio">На одну горячую заявку приходится около 9,8 тёплого контакта.</span><span id="selected-period-label" class="selected-label">Выбран август</span></div>
+        </article>
+        <article class="card peak-card">
+          <div class="overline">ДНИ ЖИВОГО ЗАПУСКА</div>
+          <div class="peak-value"><strong>420</strong><span>контактов / день в среднем</span></div>
+          <div class="peak-track" aria-hidden="true"><span></span></div>
+          <div class="peak-context"><span>Обычный август: 176</span><span>≈ 2,4×</span></div>
+          <div class="peak-details">
+            <div><b>690</b><span>макс. контактов</span></div>
+            <div><b>86</b><span>макс. горячих заявок</span></div>
+            <div><b>2 дня</b><span>обычно пик</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="service" class="section" aria-labelledby="service-title">
+      <div class="section-heading"><div><h2 id="service-title">Обработка и загрузка команды</h2><p>У подрядчика в среднем 9,2 менеджера в смене. Чтобы понять причину задержек, стоит сопоставить очередь и расписание команды по часам.</p></div></div>
+      <div class="service-grid">
+        <article class="card service-card">
+          <h3>Когда приходят обращения</h3>
+          <div class="evening-visual">
+            <div class="donut" role="img" aria-label="64 процента контактов вечером, 36 процентов в другое время"><div><strong>64%</strong><span>вечером</span></div></div>
+            <div class="donut-legend"><div><span class="legend-swatch blue"></span><b>18:30–22:30</b><span>64%</span></div><div><span class="legend-swatch gray"></span><b>Остальное время</b><span>36%</span></div><p>Обращения обрабатываются 7 дней в неделю.</p></div>
+          </div>
+        </article>
+        <article class="card service-card">
+          <h3>Когда клиент получает ответ</h3>
+          <div class="response-head"><strong>8 ч 40 мин</strong><span>до первого контакта, медиана</span></div>
+          <div class="response-row"><span>Ответ за 15 минут</span><b>6%</b><div class="meter"><i style="width:6%"></i></div></div>
+          <div class="response-row"><span>Ответ за 3 рабочих часа</span><b>34%</b><div class="meter"><i style="width:34%"></i></div></div>
+          <p class="note"><b>65%</b> входящих сообщений сначала обрабатывает только автоматика; человек подключается позднее или не подключается.</p>
+        </article>
+        <article class="card service-card team-card">
+          <h3>Текущий подрядчик</h3>
+          <div class="team-top"><div><strong>12</strong><span>в штате</span></div><div><strong>9,2</strong><span>в смене в среднем</span></div></div>
+          <dl class="team-stats">
+            <div><dt>Попыток звонка</dt><dd>96</dd></div>
+            <div><dt>Сообщений</dt><dd>118</dd></div>
+            <div><dt>Телефония, с гудками</dt><dd>128 мин</dd></div>
+            <div><dt>Зафиксированная активность</dt><dd>6,2 ч</dd></div>
+          </dl>
+          <p class="small muted">На одного менеджера в день. Активность не равна полезному времени из модели штата.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="funnel" class="section" aria-labelledby="funnel-title">
+      <div class="section-heading"><div><h2 id="funnel-title">Воронка продаж</h2><p>От исходного контакта до полной оплаты за 14 дней.</p></div><div class="segmented funnel-switch" role="group" aria-label="Тип воронки"><button type="button" data-funnel="warm" aria-pressed="false">Тёплые контакты</button><button type="button" data-funnel="hot" aria-pressed="true">Горячие заявки</button></div></div>
+      <article class="card funnel-card">
+        <div class="funnel-main" aria-live="polite">
+          <div class="funnel-label"><span id="funnel-source">Из 100 горячих заявок</span><span>Количество клиентов</span></div>
+          <div class="funnel-stage"><span id="funnel-entry">Горячие заявки</span><div class="funnel-track"><i style="width:100%"></i></div><b>100</b></div>
+          <div class="funnel-stage"><span>Начали диалог</span><div class="funnel-track"><i id="funnel-bar-0" style="width:82%"></i></div><b id="funnel-value-0">82</b></div>
+          <div class="funnel-stage"><span>Заказ или внесение денег</span><div class="funnel-track"><i id="funnel-bar-1" style="width:61%"></i></div><b id="funnel-value-1">61</b></div>
+          <div class="funnel-stage paid"><span>Полностью оплатили</span><div class="funnel-track"><i id="funnel-bar-2" style="width:43%"></i></div><b id="funnel-value-2">43</b></div>
+        </div>
+        <aside class="funnel-summary"><span class="overline">КОНВЕРСИЯ В ОПЛАТУ</span><strong id="conversion">43%</strong><span id="conversion-label">горячих заявок</span><div class="mini-compare"><span>Тёплые: <b>7%</b></span><span>Горячие: <b>43%</b></span></div><p>Из 100 горячих заявок полностью оплачивают 43, из 100 тёплых контактов — 7. Во время пробного запуска сравнивайте команды отдельно по каждому типу обращения.</p></aside>
+      </article>
+    </section>
+
+    <section id="staff" class="section" aria-labelledby="staff-title">
+      <div class="section-heading"><div><h2 id="staff-title">Сколько менеджеров нужно</h2><p>Расчёт для текущей нагрузки: 48 полезных часов в день, 7 часов на смену.</p></div></div>
+      <div class="staff-grid">
+        <article class="card calculator">
+          <div class="calc-head"><div><h3>Сценарий нагрузки</h3><p class="small muted">Выберите, сколько менеджеров работает в обычный день</p></div><div id="scenario-status" class="state balance" role="status">Баланс</div></div>
+          <div class="slider-label"><label for="manager-slider">Менеджеров в смене</label><output id="manager-count" for="manager-slider">7</output></div>
+          <input id="manager-slider" type="range" min="4" max="14" step="1" value="7">
+          <div class="scale"><span>4</span><span>7 · минимум</span><span>14</span></div>
+          <div class="calc-results" aria-live="polite">
+            <div><span>На менеджера</span><strong id="load">6,86 ч</strong></div>
+            <div><span>Доступно за день</span><strong id="capacity">49 ч</strong></div>
+            <div><span>Запас / нехватка</span><strong id="difference" class="green-text">+1 ч</strong></div>
+          </div>
+          <div class="capacity-meter"><div class="capacity-track"><i id="capacity-fill" style="width:50%"></i><span class="target-line" style="left:48.98%" aria-hidden="true"></span></div><div><span>0 ч</span><span>Потребность — 48 ч</span><span>98 ч</span></div></div>
+          <p id="scenario-explanation" class="scenario-note">Минимальное целое число менеджеров покрывает обычный поток, но запас всего 1 час.</p>
+        </article>
+        <article class="card staffing">
+          <h3>Штат для 7 менеджеров в день</h3>
+          <div class="staffing-line"><div><b>Минимум в день</b><span>48 ÷ 7 ≈ 6,86; округляем вверх</span></div><strong>7</strong></div>
+          <div class="staffing-line"><div><b>При 6 сменах в неделю</b><span>7 × 7 ÷ 6 → округляем вверх</span></div><strong>9</strong></div>
+          <div class="staffing-line"><div><b>Базовый штат при 5/2</b><span>7 × 7 ÷ 5 → округляем вверх</span></div><strong>10</strong></div>
+          <div class="reserve"><div><b>Вариант с резервом при 5/2</b><span>+2–3 к базовому штату для отсутствий и колебаний спроса</span></div><strong>12–13</strong></div>
+          <p class="small muted">Прибавка 20–30% к базовым 10 сотрудникам — плановое допущение. Для двухдневного пика запуска потребуется отдельный график.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="recommendation" class="section recommendation" aria-labelledby="recommendation-title" tabindex="-1">
+      <div class="decision-status">Предлагаемое решение</div>
+      <h2 id="recommendation-title">Проверить свою команду на части вечернего потока</h2>
+      <div class="steps">
+        <div><h3>Распределить обращения</h3><p>В одни и те же вечера распределять сходные заявки между своей командой и подрядчиком. Горячие и тёплые учитывать отдельно. На дни запуска заранее согласовать усиление.</p></div>
+        <div><h3>Сравнить результат</h3><p>Для обеих команд считать долю клиентов, которым человек ответил за 15 минут. Через 14 дней по каждой группе сравнить долю полных оплат и затраты на одну оплату.</p></div>
+        <div><h3>Решить, расширять ли свою команду</h3><p>Передать следующую часть потока, если своя команда чаще отвечает вовремя, сохраняет конверсию и укладывается в согласованную стоимость оплаты. Иначе скорректировать график и повторить сравнение.</p></div>
+      </div>
+      <div class="limitation"><b>До старта согласовать предельные затраты на одну полную оплату.</b> Для своей команды учесть зарплаты, обучение и управление, для внешней — стоимость услуг подрядчика. Этих сумм в исходных данных нет.</div>
+    </section>
+    <footer><span>NovaSkill · условные данные тестового задания</span><span>Июнь–август 2026 · CRM, телефония, платформа курса</span></footer>
+  </main>
+</body>
+</html>
